@@ -5,7 +5,7 @@ local M = {}
 
 -- Oneshot dot
 helpers.res_image(
-    "/home/kehler/.config/waywall/dot.png",
+    util.config_dir .. "/dot.png",
     {
         dst = {x = 959,     y = 539,    w = 2,      h = 2},
     },
@@ -24,7 +24,7 @@ helpers.res_mirror(
 )
 -- Overlay only when tall was activated with H, not Shift+Alt
 util.res_image_if(
-    "/home/kehler/.config/waywall/overlay.png",
+    util.config_dir .. "/overlay.png",
     {
         dst = {x = 0,       y = 315,    w = 800,    h = 450},
     },
