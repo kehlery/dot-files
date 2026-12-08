@@ -3,6 +3,29 @@ local helpers = require("waywall.helpers")
 
 local M = {}
 
+-- Set by the resolution keybinds so images can tell which key activated a
+-- shared resolution (H and Shift+Alt both use 320x16384).
+M.eye_overlay_enabled = false
+
+-- Like helpers.res_image, but the image is only shown while `should_show()`
+-- returns true.
+M.res_image_if = function(path, options, width, height, should_show)
+    local image = nil
+
+    waywall.listen("resolution", function()
+        local active_width, active_height = waywall.active_res()
+
+        if active_width == width and active_height == height and should_show() then
+            if not image then
+                image = waywall.image(path, options)
+            end
+        elseif image then
+            image:close()
+            image = nil
+        end
+    end)
+end
+
 M.ref_res_mirror = function(options, width, height)
     local mirror = nil
 
