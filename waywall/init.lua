@@ -14,7 +14,7 @@ local config = {
         layout = "mc",
         rules = "mc",
         options = "caps:none",
-        sensitivity = 5.32,
+        sensitivity = 8,
         confine_pointer = false,
     },
     theme = {
@@ -58,7 +58,7 @@ config.actions = {
     return false
     end,
     -- Ninjabrain Bot Toggle
-    ["*-5"] = helpers.toggle_floating,
+    ["*-J"] = helpers.toggle_floating,
 
 }
 
@@ -82,6 +82,7 @@ waywall.listen("load", function()
         waywall.exec("keymapper")
         keymapper_is_running = true
     end
+    waywall.exec("bash /home/kehler/.local/bin/clear-worlds.sh")
 
 end)
 

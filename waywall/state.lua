@@ -28,10 +28,10 @@ M.state_checker = function()
 			return
 		end
 
+		prev_state = new_state
         keyboard.change_keymap(new_state)
         keymapper_send(new_state)
 
-		prev_state = new_state
 	end
 end
 

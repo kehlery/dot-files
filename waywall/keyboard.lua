@@ -5,6 +5,7 @@ local M = {}
 local chatting_text = nil
 local is_crafting = true
 local active_remap = "unpaused"
+local remap_waiting = false
 
 local keymap_chatting = { layout = "us", options = "caps:none" }
 local keymap_crafting = { layout = "mc", rules = "mc", options = "caps:none" }
@@ -39,6 +40,25 @@ function M.do_keybinds()
     return is_crafting
 end
 
+-- Only swap remap tables while the F3 button is up.
+local function apply_remaps()
+    if remap_waiting then
+        return
+    end
+    remap_waiting = true
+
+    local tries = 0
+    while (waywall.get_key("F3") or waywall.get_key("F17")) and tries < 200 do
+        waywall.sleep(5)
+        tries = tries + 1
+    end
+    remap_waiting = false
+
+    if is_crafting then
+        waywall.set_remaps(remaps[active_remap])
+    end
+end
+
 function M.change_keymap(state)
     if state.screen == "inworld" and state.inworld == "menu" then
         active_remap = "menu"
@@ -49,7 +69,7 @@ function M.change_keymap(state)
     if not is_crafting then
         return
     end
-    waywall.set_remaps(remaps[active_remap])
+    apply_remaps()
 
 end
 
