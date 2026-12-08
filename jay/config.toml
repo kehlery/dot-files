@@ -15,6 +15,10 @@ on-startup = [
 on-graphics-initialized = [
     { type = "exec", exec = "mako" },
     { type = "exec", exec = "wl-tray-bridge" },
+    # Started here, not from waywall: keymapper needs Jay's socket and the
+    # privileged foreign-toplevel protocol to see which window is focused
+    # (keymapper/keymapper.conf only maps keys while waywall is focused).
+    { type = "exec", exec = { prog = "keymapper", privileged = true } },
 ]
 
 
