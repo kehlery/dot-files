@@ -41,8 +41,14 @@ local resolutions = {
 config.actions = {
     -- Resolutions
     ["*-Alt_L"]       = resolutions.thin,
-    ["*-Shift-Alt_L"] = resolutions.tall,
-    ["*-H"]           = resolutions.eye,
+    ["*-Shift-Alt_L"] = function()
+        util.eye_overlay_enabled = false
+        return resolutions.tall()
+    end,
+    ["*-H"] = function()
+        util.eye_overlay_enabled = true
+        return resolutions.eye()
+    end,
     ["*-MMB"]         = resolutions.wide,
 
     -- Ninjabrain Bot Reset

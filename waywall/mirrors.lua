@@ -22,12 +22,14 @@ helpers.res_mirror(
     },
     320, 16384
 )
-helpers.res_image(
+-- Overlay only when tall was activated with H, not Shift+Alt
+util.res_image_if(
     "/home/kehler/.config/waywall/overlay.png",
     {
         dst = {x = 0,       y = 315,    w = 800,    h = 450},
     },
-    320, 16384
+    320, 16384,
+    function() return util.eye_overlay_enabled end
 )
 
 
