@@ -6,9 +6,6 @@ local util = require("util")
 local state = require("state")
 local mirrors = require("mirrors")
 
-local ninb_is_running = false
-local keymapper_is_running = false
-
 local config = {
     input = {
         layout = "mc",
@@ -80,15 +77,13 @@ config.actions["*-F11"] = keyboard.toggle_layout
 waywall.listen("load", function()
 	waywall.sleep(10000)
 	waywall.listen("state", state.state_checker())
-    if not ninb_is_running then
-        waywall.exec("java -jar /home/kehler/.config/waywall/ninjabrain-bot.jar")
-        ninb_is_running = true
+    util.exec_once("java -jar " .. util.config_dir .. "/ninjabrain-bot.jar", "[n]injabrain-bot.jar")
+    util.exec_once("keymapper", "(^|/)[k]eymapper( |$)")
+
+    local clear_worlds = util.home .. "/.local/bin/clear-worlds.sh"
+    if util.file_exists(clear_worlds) then
+        waywall.exec("bash " .. clear_worlds)
     end
-    if not keymapper_is_running then
-        waywall.exec("keymapper")
-        keymapper_is_running = true
-    end
-    waywall.exec("bash /home/kehler/.local/bin/clear-worlds.sh")
 
 end)
 

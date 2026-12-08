@@ -3,6 +3,43 @@ local helpers = require("waywall.helpers")
 
 local M = {}
 
+local home = os.getenv("HOME")
+
+-- Directory holding this config (dot.png, overlay.png, ninjabrain-bot.jar).
+M.config_dir = (os.getenv("XDG_CONFIG_HOME") or (home .. "/.config")) .. "/waywall"
+M.home = home
+
+-- True if a process matching `pattern` (pgrep -f) is already running.
+-- Wrap the first character in brackets (e.g. "[k]eymapper") so the shell
+-- running pgrep does not match its own command line.
+M.is_running = function(pattern)
+    local handle = io.popen("pgrep -f -u \"$(id -u)\" '" .. pattern .. "' >/dev/null 2>&1 && echo yes")
+    if not handle then
+        return false
+    end
+    local out = handle:read("*a")
+    handle:close()
+    return out:match("yes") ~= nil
+end
+
+-- Start `cmd` unless a process matching `pattern` is already running.
+-- Config reloads re-run the "load" listener with fresh Lua state, so a
+-- local flag is not enough to stop a second launch.
+M.exec_once = function(cmd, pattern)
+    if not M.is_running(pattern) then
+        waywall.exec(cmd)
+    end
+end
+
+M.file_exists = function(path)
+    local f = io.open(path, "r")
+    if f then
+        f:close()
+        return true
+    end
+    return false
+end
+
 -- Set by the resolution keybinds so images can tell which key activated a
 -- shared resolution (H and Shift+Alt both use 320x16384).
 M.eye_overlay_enabled = false
