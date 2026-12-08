@@ -15,11 +15,10 @@ on-startup = [
 on-graphics-initialized = [
     { type = "exec", exec = "mako" },
     { type = "exec", exec = "wl-tray-bridge" },
-    { type = "exec", exec = "i3status" },
 ]
 
 
-
+device-config-filter = "all"
 workspace-display-order = "sorted"
 fallback-output-mode = "focus"
 
@@ -27,7 +26,7 @@ fallback-output-mode = "focus"
 focus-follows-mouse = false
 middle-click-paste = false
 repeat-rate = { rate = 50, delay = 180}
-user-hardware-cursor = false
+use-hardware-cursor = false
 
 ## Graphics Init
 
@@ -42,7 +41,7 @@ gfx-api = "Vulkan"
 [[inputs]]
 match.is-pointer = true
 accel-profile = "Flat"
-accel-speed = -0.75
+accel-speed = -0.875
 
 ## Environment Variables
 
@@ -54,7 +53,7 @@ CLUTTER_BACKEND="wayland"
 ELECTRON_OZONE_PLATFORM_HINT="wayland"
 XDG_SESSION_TYPE="wayland"
 MOZ_ENABLE_WAYLAND = "1"
-GDM_BACKEND="nvidia-drm"
+GBM_BACKEND="nvidia-drm"
 __GLX_VENDOR_LIBRARY_NAME="nvidia"
 LIBVA_DRIVER_NAME="nvidia"
 
@@ -68,10 +67,10 @@ exec = "i3status"
 
 [[outputs]]
 name = "main"
-march.serial-number = "HCJW200015"
+match.serial-number = "HCJW200015"
 mode = {width = 1920, height = 1080, refresh-rate = 239.76 }
-vrr.mode = "always"
-tearing.mode = "variant1"
+vrr = { mode = "never", cursor-hz = "none" }
+tearing.mode = "variant3"
 
 [theme]
 show-bar = true
