@@ -78,7 +78,7 @@ waywall.listen("load", function()
 	waywall.sleep(10000)
 	waywall.listen("state", state.state_checker())
     util.exec_once("java -jar " .. util.config_dir .. "/ninjabrain-bot.jar", "[n]injabrain-bot.jar")
-    util.exec_once("keymapper", "(^|/)[k]eymapper( |$)")
+    -- keymapper is started by Jay (jay/config.toml) so it can see window focus.
 
     local clear_worlds = util.home .. "/.local/bin/clear-worlds.sh"
     if util.file_exists(clear_worlds) then
